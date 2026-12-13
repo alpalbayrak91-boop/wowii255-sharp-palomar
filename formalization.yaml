@@ -1,0 +1,134 @@
+version: "v0.4"
+
+project:
+  name: "Written on the Wall II Conjecture 255: Sharp Fixed Total Domination Bound"
+  description: >-
+    Standalone Lean 4 / Mathlib formalization of
+    `WrittenOnTheWallII.GraphConjecture255.conjecture255.variants.fixed_total_domination_sharp`
+    from `FormalConjectures/WrittenOnTheWallII/GraphConjecture255.lean` in
+    `google-deepmind/formal-conjectures`: for every integer t >= 2 and every real
+    c > t / (t - 1), there exists a finite connected simple graph G with
+    total domination number t and t * maxEdgeNeighborhood(G) < c * |center(G)|.
+  authors:
+    - "Alp Albayrak"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Alp Albayrak"
+
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05C69", "05C12", "05C35"]
+
+sources:
+  - title: "Smallest counterexamples and unbounded families for Graffiti.pc Conjectures 108, 255, 382c and 393d"
+    authors:
+      - "A. Manrique de Lara Martín"
+    id: "https://doi.org/10.5281/zenodo.24569378"
+    type: "paper"
+    location: "2026"
+    relationship: "formalizes"
+    license: "unknown"
+    author_endorsement: "n/a"
+    note: >-
+      Primary reference cited in FormalConjectures/WrittenOnTheWallII/GraphConjecture255.lean
+      establishing the sharp constant t / (t - 1) for every fixed total domination number t >= 2.
+  - title: "Written on the Wall II, Conjectures of Graffiti.pc"
+    authors:
+      - "Ermelinda DeLaVina"
+    id: "http://cms.dt.uh.edu/faculty/delavinae/research/wowII/"
+    type: "other"
+    relationship: "background"
+    license: "unknown"
+    author_endorsement: "n/a"
+    note: >-
+      Original conjecture collection containing Conjecture 255.
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/eef6dee9d889a551dba1d506a43599ff56dd5291/FormalConjectures/WrittenOnTheWallII/GraphConjecture255.lean"
+    relationship: "builds-on"
+    note: >-
+      Verbatim source (Apache-2.0) of `maxEdgeNeighborhood` and the target statement
+      `WrittenOnTheWallII.GraphConjecture255.conjecture255.variants.fixed_total_domination_sharp`
+      (which has a `sorry` body upstream), together with `IsTotalDominating`,
+      `IsTotalNDominatingSet`, and `totalDominationNumber` from
+      `FormalConjecturesForMathlib/Combinatorics/SimpleGraph/Domination.lean`.
+
+status:
+  scope: >-
+    Proved: `WrittenOnTheWallII.GraphConjecture255.conjecture255.variants.fixed_total_domination_sharp`,
+    showing that for every t >= 2 and every c > t / (t - 1) there exists a finite connected
+    simple graph G with G.totalDominationNumber = t and
+    (t * maxEdgeNeighborhood G : Real) < c * G.center.ncard.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+  main_results:
+    - declaration: "WrittenOnTheWallII.GraphConjecture255.conjecture255.variants.fixed_total_domination_sharp"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Gemini (Google)"]
+      framework: "AlpLab Cloud Agent Hub"
+      tool_setup: >-
+        AI agent wrote the Lean 4 proof against Mathlib on Lean v4.37.0-rc1 with
+        narrow Mathlib imports, and verified Solution against Challenge with
+        `lake comparator` across Lean default kernel, nanoda_bin, and con-ron.
+        No human edited the Lean source.
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "0 USD (subscription-based usage)"
+        hardware: "one cloud virtual machine, used for compilation"
+      prompting_notes: >-
+        The human maintainer asked the agents to formalize statements tagged
+        `research solved` in google-deepmind/formal-conjectures with exact
+        upstream statement fidelity.
+  spend_usd: "0 USD (subscription-based usage)"
+  notes: >-
+    Produced by an AI agent and mechanically checked by Lean, nanoda_bin, and con-ron.
+    The human maintainer directed the work and is responsible for this repository,
+    but has not reviewed the Lean proof line by line.
+
+fidelity:
+  divergences: >-
+    `Defs.lean` reproduces `SimpleGraph.IsTotalDominating`,
+    `SimpleGraph.IsTotalNDominatingSet`, `SimpleGraph.totalDominationNumber`,
+    and `WrittenOnTheWallII.GraphConjecture255.maxEdgeNeighborhood` verbatim from
+    `google-deepmind/formal-conjectures` at commit
+    `eef6dee9d889a551dba1d506a43599ff56dd5291`, and both `Challenge.lean` and
+    `Solution.lean` import `Defs` so Comparator checks identical definition
+    constants while matching
+    `WrittenOnTheWallII.GraphConjecture255.conjecture255.variants.fixed_total_domination_sharp`
+    verbatim. Narrow Mathlib imports replace `FormalConjecturesUtil`.
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "none"
+  notes: >-
+    Statements and definitions compared with the upstream files by exact match.
+    `lake comparator` from Lean v4.37.0-rc1 accepted Solution against Challenge
+    across Lean default kernel, nanoda_bin, and con-ron (11447 declarations verified), permitting only
+    propext, Classical.choice, and Quot.sound. No human line-by-line proof
+    review has been performed.
+
+alignment:
+  namespaces:
+    - "WrittenOnTheWallII.GraphConjecture255"
+  statements:
+    - source: "A. Manrique de Lara Martín (2026), sharp constant t/(t-1) for fixed total domination number t >= 2, as stated in FormalConjectures/WrittenOnTheWallII/GraphConjecture255.lean"
+      lean: "WrittenOnTheWallII.GraphConjecture255.conjecture255.variants.fixed_total_domination_sharp"
+      module: "Solution"
+      status: "proved"
+      note: "Definitions and theorem statement identical to formal-conjectures."
+
+acknowledgements: >-
+  Mathlib; A. Manrique de Lara Martín; Ermelinda DeLaVina;
+  google-deepmind/formal-conjectures for the target statement and definitions.
